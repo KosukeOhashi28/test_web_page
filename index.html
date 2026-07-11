@@ -1,0 +1,366 @@
+<title>隠れ家居酒屋 灯 -tomoshi-</title>
+<style>
+  :root {
+    /* 墨・和紙・真鍮を基調にした落ち着いた配色 */
+    --ground: #14100c;          /* 墨に近い温かな黒 */
+    --ground-soft: #1d1712;     /* パネル背景 */
+    --ink: #ece2d0;             /* 和紙色の文字 */
+    --ink-soft: #b3a793;        /* 副次テキスト */
+    --ink-faint: #6f6656;       /* 罫線・補足 */
+    --brass: #c69a54;           /* 真鍮・灯りの金 */
+    --brass-soft: #8f7038;      /* 沈んだ金 */
+    --indigo: #2b3a4a;          /* 藍の差し色 */
+    --line: rgba(198,154,84,0.22);
+    --glow: rgba(198,154,84,0.16);
+
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "游明朝", "Noto Serif JP", serif;
+    --sans: "Yu Gothic", "YuGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "游ゴシック", "Noto Sans JP", sans-serif;
+
+    --maxw: 68rem;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #f3ecdd;
+      --ground-soft: #ece2cf;
+      --ink: #2b241b;
+      --ink-soft: #6b5f4c;
+      --ink-faint: #a99a80;
+      --brass: #9a742f;
+      --brass-soft: #b8924a;
+      --indigo: #33465a;
+      --line: rgba(154,116,47,0.28);
+      --glow: rgba(154,116,47,0.10);
+    }
+  }
+  /* トグルによる明示指定はメディアクエリより優先 */
+  :root[data-theme="dark"] {
+    --ground: #14100c; --ground-soft: #1d1712; --ink: #ece2d0;
+    --ink-soft: #b3a793; --ink-faint: #6f6656; --brass: #c69a54;
+    --brass-soft: #8f7038; --indigo: #2b3a4a;
+    --line: rgba(198,154,84,0.22); --glow: rgba(198,154,84,0.16);
+  }
+  :root[data-theme="light"] {
+    --ground: #f3ecdd; --ground-soft: #ece2cf; --ink: #2b241b;
+    --ink-soft: #6b5f4c; --ink-faint: #a99a80; --brass: #9a742f;
+    --brass-soft: #b8924a; --indigo: #33465a;
+    --line: rgba(154,116,47,0.28); --glow: rgba(154,116,47,0.10);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.02em;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* --- ヘッダー --- */
+  header.site {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--ground) 86%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 4.2rem;
+  }
+  .brand { font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.18em; color: var(--ink); }
+  .brand small { color: var(--brass); font-size: 0.7rem; letter-spacing: 0.3em; display: block; margin-top: 2px; }
+  nav.site a {
+    color: var(--ink-soft); text-decoration: none; margin-left: 1.6rem;
+    font-size: 0.82rem; letter-spacing: 0.16em; transition: color .25s;
+  }
+  nav.site a:hover { color: var(--brass); }
+  @media (max-width: 640px) { nav.site { display: none; } }
+
+  /* --- ヒーロー --- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 82vh; display: flex; align-items: center;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 55% at 72% 32%, var(--glow), transparent 70%),
+      radial-gradient(40% 40% at 20% 80%, color-mix(in srgb, var(--indigo) 40%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; display: flex; gap: 3rem; align-items: center; width: 100%; }
+  .hero-main { flex: 1; }
+  .eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.42em; color: var(--brass);
+    text-transform: uppercase; margin-bottom: 1.6rem;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(3rem, 9vw, 6rem); line-height: 1.08; margin: 0;
+    text-wrap: balance; letter-spacing: 0.06em;
+  }
+  .hero h1 .en {
+    display: block; font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+    letter-spacing: 0.5em; color: var(--brass); margin-top: 1.4rem; font-weight: 400;
+  }
+  .hero p.lead {
+    color: var(--ink-soft); max-width: 34ch; margin: 2.2rem 0 0;
+    font-size: 1.02rem;
+  }
+  /* 縦書きのひとこと */
+  .tagline {
+    writing-mode: vertical-rl; font-family: var(--serif);
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem); letter-spacing: 0.34em;
+    color: var(--ink); height: 20rem; line-height: 1.9;
+    border-right: 1px solid var(--line); padding-right: 1.6rem;
+  }
+  @media (max-width: 720px) { .tagline { display: none; } }
+
+  .btn {
+    display: inline-block; margin-top: 2.6rem;
+    font-family: var(--sans); font-size: 0.86rem; letter-spacing: 0.18em;
+    color: var(--ground); background: var(--brass);
+    padding: 0.9rem 2.2rem; text-decoration: none; border: none; cursor: pointer;
+    transition: transform .2s, background .25s;
+  }
+  .btn:hover { background: var(--brass-soft); transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--brass); border: 1px solid var(--brass); }
+  .btn.ghost:hover { background: color-mix(in srgb, var(--brass) 14%, transparent); }
+
+  /* --- セクション共通 --- */
+  section { padding: 5.5rem 0; }
+  .sec-head { margin-bottom: 3rem; }
+  .sec-head .num { font-size: 0.72rem; letter-spacing: 0.4em; color: var(--brass); }
+  .sec-head h2 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0.6rem 0 0; letter-spacing: 0.1em;
+  }
+  .sec-head h2 small { display:block; font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.4em; color: var(--ink-faint); margin-top: 0.6rem; }
+
+  /* --- こだわり --- */
+  .concept { border-top: 1px solid var(--line); }
+  .concept .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: center; }
+  .concept p { color: var(--ink-soft); font-size: 1.05rem; }
+  .concept p + p { margin-top: 1.4rem; }
+  @media (max-width: 800px) { .concept .wrap { grid-template-columns: 1fr; gap: 2rem; } }
+
+  /* 写真プレースホルダ（実写に差し替え想定） */
+  .photo {
+    position: relative; border: 1px solid var(--line);
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--indigo) 55%, var(--ground)), var(--ground-soft));
+    aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center;
+  }
+  .photo span {
+    font-size: 0.72rem; letter-spacing: 0.3em; color: var(--ink-faint);
+    border: 1px solid var(--line); padding: 0.5rem 1rem;
+  }
+  .photo.wide { aspect-ratio: 16 / 10; }
+
+  /* --- お品書き --- */
+  .menu { background: var(--ground-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .menu-list { display: grid; gap: 0; }
+  .menu-item {
+    display: flex; align-items: baseline; gap: 1rem;
+    padding: 1.3rem 0; border-bottom: 1px dashed var(--line);
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item .name { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.06em; }
+  .menu-item .desc { color: var(--ink-soft); font-size: 0.86rem; flex: 1; }
+  .menu-item .dots { flex: 1; border-bottom: 1px dotted var(--ink-faint); transform: translateY(-4px); min-width: 1.5rem; }
+  .menu-item .price {
+    font-family: var(--serif); color: var(--brass); font-size: 1.05rem;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .menu-note { margin-top: 1.8rem; color: var(--ink-faint); font-size: 0.8rem; letter-spacing: 0.1em; }
+
+  /* --- ギャラリー --- */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 720px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* --- 店舗情報 --- */
+  .info { border-top: 1px solid var(--line); }
+  .info .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  @media (max-width: 800px) { .info .wrap { grid-template-columns: 1fr; gap: 2.4rem; } }
+  .info dl { margin: 0; display: grid; grid-template-columns: 6.5rem 1fr; row-gap: 1.1rem; column-gap: 1rem; }
+  .info dt { color: var(--brass); font-size: 0.82rem; letter-spacing: 0.16em; padding-top: 2px; }
+  .info dd { margin: 0; color: var(--ink); font-size: 0.95rem; }
+  .info dd small { color: var(--ink-soft); }
+  .map {
+    border: 1px solid var(--line); min-height: 100%;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 38px, var(--line) 38px 39px),
+      repeating-linear-gradient(90deg, transparent 0 38px, var(--line) 38px 39px),
+      var(--ground-soft);
+    display: flex; align-items: center; justify-content: center; aspect-ratio: 3/2;
+  }
+  .map span { font-size: 0.72rem; letter-spacing: 0.3em; color: var(--ink-faint); border: 1px solid var(--line); padding: 0.5rem 1rem; background: var(--ground); }
+
+  /* --- 予約 --- */
+  .reserve { text-align: center; background: var(--ground-soft); border-top: 1px solid var(--line); }
+  .reserve h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: 0.1em; margin: 0 0 1rem; }
+  .reserve p { color: var(--ink-soft); margin: 0 auto 2rem; max-width: 40ch; }
+  .reserve .tel { font-family: var(--serif); font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--brass); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  .reserve .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .reserve .btn { margin-top: 1rem; }
+
+  /* --- フッター --- */
+  footer.site { padding: 3rem 0; border-top: 1px solid var(--line); text-align: center; }
+  footer.site .brand { justify-content: center; }
+  footer.site p { color: var(--ink-faint); font-size: 0.75rem; letter-spacing: 0.14em; margin: 1rem 0 0; }
+
+  .divider-mark { text-align:center; color: var(--brass); letter-spacing: 1rem; font-size: 0.8rem; padding: 0 0 0.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+  html { scroll-behavior: smooth; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">灯 <small>TOMOSHI</small></div>
+    <nav class="site">
+      <a href="#concept">こだわり</a>
+      <a href="#menu">お品書き</a>
+      <a href="#gallery">店内</a>
+      <a href="#info">店舗情報</a>
+      <a href="#reserve">ご予約</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-main">
+      <div class="eyebrow">Kakurega Izakaya · Est. 1998</div>
+      <h1>隠れ家居酒屋<span class="en">T O M O S H I</span></h1>
+      <p class="lead">路地の奥、静かに灯る一軒。旬の魚と全国の地酒を、心ゆくまで。</p>
+      <a class="btn" href="#reserve">ご予約はこちら</a>
+    </div>
+    <div class="tagline">一日の終わりに、ひと息の贅沢を。</div>
+  </div>
+</section>
+
+<section class="concept" id="concept">
+  <div class="wrap">
+    <div>
+      <div class="sec-head">
+        <div class="num">01</div>
+        <h2>灯のこだわり<small>OUR PHILOSOPHY</small></h2>
+      </div>
+      <p>喧噪から少し離れた路地裏に、灯はあります。カウンター八席と小上がりがふたつ。にぎやかすぎず、静かすぎず。ひとりでも、大切な方とでも、ゆっくりと過ごせる一軒を目指しています。</p>
+      <p>魚は毎朝、市場でその日の良いものだけを。日本酒は季節ごとに全国の蔵から取り寄せ、料理に寄り添う一杯をご用意します。派手さはありません。ただ、丁寧に。</p>
+    </div>
+    <div class="photo"><span>店主・カウンター写真</span></div>
+  </div>
+</section>
+
+<div class="divider-mark">◇ ◆ ◇</div>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">02</div>
+      <h2>お品書き<small>SIGNATURE</small></h2>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <span class="name">本日の刺身盛り合わせ</span>
+        <span class="desc">市場直送・三種〜五種</span>
+        <span class="dots"></span>
+        <span class="price">¥1,480〜</span>
+      </div>
+      <div class="menu-item">
+        <span class="name">炭火焼き 銀鱈の西京漬け</span>
+        <span class="desc">自家仕込み・二日寝かせ</span>
+        <span class="dots"></span>
+        <span class="price">¥1,280</span>
+      </div>
+      <div class="menu-item">
+        <span class="name">灯の出汁巻き玉子</span>
+        <span class="desc">一番出汁をたっぷりと</span>
+        <span class="dots"></span>
+        <span class="price">¥780</span>
+      </div>
+      <div class="menu-item">
+        <span class="name">地鶏のつくね 卵黄添え</span>
+        <span class="desc">備長炭で香ばしく</span>
+        <span class="dots"></span>
+        <span class="price">¥680</span>
+      </div>
+      <div class="menu-item">
+        <span class="name">季節の利き酒セット</span>
+        <span class="desc">店主厳選 三種</span>
+        <span class="dots"></span>
+        <span class="price">¥1,200</span>
+      </div>
+    </div>
+    <p class="menu-note">※ 価格は税込です。仕入れにより内容が変わる場合がございます。</p>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03</div>
+      <h2>店内とお料理<small>GALLERY</small></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="photo"><span>料理写真 1</span></div>
+      <div class="photo"><span>店内写真</span></div>
+      <div class="photo"><span>料理写真 2</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div>
+      <div class="sec-head">
+        <div class="num">04</div>
+        <h2>店舗情報<small>INFORMATION</small></h2>
+      </div>
+      <dl>
+        <dt>営業時間</dt>
+        <dd>17:00 – 24:00<br><small>（フードL.O. 23:00 / ドリンクL.O. 23:30）</small></dd>
+        <dt>定休日</dt>
+        <dd>日曜日・第2月曜日</dd>
+        <dt>ご住所</dt>
+        <dd>〒000-0000<br>○○県○○市中央 1-2-3 灯ビル 1F</dd>
+        <dt>アクセス</dt>
+        <dd>○○駅 東口より徒歩3分</dd>
+        <dt>お席</dt>
+        <dd>カウンター8席・小上がり2卓（最大12名様）</dd>
+        <dt>お電話</dt>
+        <dd>00-0000-0000</dd>
+      </dl>
+    </div>
+    <div class="map"><span>地図（Google マップ等を設置）</span></div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="wrap">
+    <h2>ご予約・お問い合わせ</h2>
+    <p>お席に限りがございます。特に週末はお早めのご予約をおすすめしております。</p>
+    <div class="tel">☎ 00-0000-0000</div>
+    <div class="actions">
+      <a class="btn" href="tel:0000000000">電話で予約する</a>
+      <a class="btn ghost" href="#">ネット予約はこちら</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="brand" style="display:inline-block">灯 <small>TOMOSHI</small></div>
+    <p>隠れ家居酒屋 灯 ／ ○○県○○市中央 1-2-3 ／ © 2026 TOMOSHI</p>
+  </div>
+</footer>
